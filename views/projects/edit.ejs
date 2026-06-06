@@ -1,0 +1,41 @@
+<div class="page-header">
+  <h2>编辑项目</h2>
+  <a href="/projects/<%= project.id %>" class="btn btn-outline">返回详情</a>
+</div>
+
+<% if (error) { %>
+<div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<form action="/projects/<%= project.id %>/edit" method="POST" class="form-card">
+  <div class="form-group">
+    <label for="name">项目名称 <span class="required">*</span></label>
+    <input type="text" id="name" name="name" required value="<%= project.name %>">
+  </div>
+  <div class="form-group">
+    <label for="description">项目描述</label>
+    <textarea id="description" name="description" rows="4"><%= project.description %></textarea>
+  </div>
+  <div class="form-group">
+    <label for="status">项目状态</label>
+    <select id="status" name="status">
+      <option value="进行中" <%= project.status === '进行中' ? 'selected' : '' %>>进行中</option>
+      <option value="已完成" <%= project.status === '已完成' ? 'selected' : '' %>>已完成</option>
+      <option value="已归档" <%= project.status === '已归档' ? 'selected' : '' %>>已归档</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="startDate">开始日期</label>
+      <input type="date" id="startDate" name="startDate" value="<%= project.start_date %>">
+    </div>
+    <div class="form-group">
+      <label for="endDate">结束日期</label>
+      <input type="date" id="endDate" name="endDate" value="<%= project.end_date %>">
+    </div>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">保存修改</button>
+    <a href="/projects/<%= project.id %>" class="btn btn-outline">取消</a>
+  </div>
+</form>

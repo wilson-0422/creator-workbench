@@ -1,0 +1,41 @@
+<div class="home-page">
+  <div class="hero">
+    <h1>创作者协作工作台</h1>
+    <p>图文/短视频创作者团队的全流程协作平台</p>
+  </div>
+  <% if (typeof error !== 'undefined' && error) { %>
+  <div class="alert alert-error"><%= error %></div>
+  <% } %>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>脚本统筹</h3>
+      <p>脚本创建、版本管理、状态流转</p>
+      <a href="/scripts" class="btn btn-primary">进入脚本管理</a>
+    </div>
+    <div class="feature-card">
+      <h3>素材库</h3>
+      <p>素材上传、分类检索、元信息管理</p>
+      <a href="/materials" class="btn btn-primary">进入素材库</a>
+    </div>
+    <div class="feature-card">
+      <h3>分镜管理</h3>
+      <p>分镜创建、场景编号、镜头设计</p>
+      <a href="/storyboards" class="btn btn-primary">进入分镜管理</a>
+    </div>
+    <div class="feature-card">
+      <h3>项目排期</h3>
+      <p>项目起止日期、状态追踪</p>
+      <a href="/projects" class="btn btn-primary">进入项目管理</a>
+    </div>
+    <div class="feature-card">
+      <h3>商单对账</h3>
+      <p>商业订单管理、金额对账</p>
+      <a href="/orders" class="btn btn-primary">进入商单管理</a>
+    </div>
+    <div class="feature-card">
+      <h3>数据看板</h3>
+      <p>项目统计、数据总览</p>
+      <a href="/dashboard" class="btn btn-primary">进入看板</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<div class="dashboard-page">
+  <div class="page-header">
+    <h2>工作台看板</h2>
+    <span class="welcome-text">欢迎，<%= displayName %></span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value"><%= projectStats.total %></div>
+      <div class="stat-label">项目总数</div>
+    </div>
+    <div class="stat-card stat-ongoing">
+      <div class="stat-value"><%= projectStats.ongoing %></div>
+      <div class="stat-label">进行中</div>
+    </div>
+    <div class="stat-card stat-completed">
+      <div class="stat-value"><%= projectStats.completed %></div>
+      <div class="stat-label">已完成</div>
+    </div>
+    <div class="stat-card stat-archived">
+      <div class="stat-value"><%= projectStats.archived %></div>
+      <div class="stat-label">已归档</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= totalScripts %></div>
+      <div class="stat-label">脚本总数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= totalMaterials %></div>
+      <div class="stat-label">素材总数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= totalStoryboards %></div>
+      <div class="stat-label">分镜总数</div>
+    </div>
+    <div class="stat-card stat-amount">
+      <div class="stat-value">¥<%= orderStats.totalAmount.toLocaleString() %></div>
+      <div class="stat-label">商单总额</div>
+    </div>
+  </div>
+
+  <div class="dashboard-columns">
+    <div class="dashboard-column">
+      <div class="section-header">
+        <h3>最近项目</h3>
+        <a href="/projects" class="link-more">查看全部</a>
+      </div>
+      <div class="list-card">
+        <% recentProjects.forEach(function(p) { %>
+        <div class="list-item">
+          <a href="/projects/<%= p.id %>"><%= p.name %></a>
+          <span class="status-badge status-<%= p.status === '进行中' ? 'ongoing' : p.status === '已完成' ? 'completed' : 'archived' %>"><%= p.status %></span>
+        </div>
+        <% }); %>
+        <% if (recentProjects.length === 0) { %>
+        <div class="list-item empty">暂无项目</div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="dashboard-column">
+      <div class="section-header">
+        <h3>最近脚本</h3>
+        <a href="/scripts" class="link-more">查看全部</a>
+      </div>
+      <div class="list-card">
+        <% recentScripts.forEach(function(s) { %>
+        <div class="list-item">
+          <a href="/scripts/<%= s.id %>"><%= s.title %></a>
+          <span class="status-badge status-<%= s.status === '已定稿' ? 'completed' : s.status === '审核中' ? 'ongoing' : 'draft' %>"><%= s.status %></span>
+        </div>
+        <% }); %>
+        <% if (recentScripts.length === 0) { %>
+        <div class="list-item empty">暂无脚本</div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="dashboard-column">
+      <div class="section-header">
+        <h3>最近商单</h3>
+        <a href="/orders" class="link-more">查看全部</a>
+      </div>
+      <div class="list-card">
+        <% recentOrders.forEach(function(o) { %>
+        <div class="list-item">
+          <a href="/orders/<%= o.id %>"><%= o.client_name %></a>
+          <span class="order-amount">¥<%= o.amount.toLocaleString() %></span>
+        </div>
+        <% }); %>
+        <% if (recentOrders.length === 0) { %>
+        <div class="list-item empty">暂无商单</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-summary">
+    <h3>商单状态汇总</h3>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <span class="summary-label">待确认</span>
+        <span class="summary-value"><%= orderStats.pending %></span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">已确认</span>
+        <span class="summary-value"><%= orderStats.confirmed %></span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">已结算</span>
+        <span class="summary-value"><%= orderStats.settled %></span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<div class="page-header">
+  <h2><%= project.name %></h2>
+  <div>
+    <a href="/projects/<%= project.id %>/edit" class="btn btn-outline">编辑</a>
+    <a href="/projects" class="btn btn-outline">返回列表</a>
+  </div>
+</div>
+
+<div class="detail-card">
+  <div class="detail-row">
+    <span class="detail-label">状态</span>
+    <span class="status-badge status-<%= project.status === '进行中' ? 'ongoing' : project.status === '已完成' ? 'completed' : 'archived' %>">
+      <%= project.status %>
+    </span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">描述</span>
+    <span><%= project.description || '暂无描述' %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">开始日期</span>
+    <span><%= project.start_date || '-' %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">结束日期</span>
+    <span><%= project.end_date || '-' %></span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-label">创建时间</span>
+    <span><%= project.created_at %></span>
+  </div>
+</div>
+
+<div class="section-tabs">
+  <h3>关联脚本 (<%= scripts.length %>)</h3>
+  <% if (scripts.length > 0) { %>
+  <table class="data-table">
+    <thead><tr><th>标题</th><th>版本</th><th>状态</th><th>更新时间</th></tr></thead>
+    <tbody>
+      <% scripts.forEach(function(s) { %>
+      <tr>
+        <td><a href="/scripts/<%= s.id %>"><%= s.title %></a></td>
+        <td>v<%= s.version %></td>
+        <td><span class="status-badge status-<%= s.status === '已定稿' ? 'completed' : s.status === '审核中' ? 'ongoing' : 'draft' %>"><%= s.status %></span></td>
+        <td><%= s.updated_at %></td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } else { %><p class="empty-text">暂无关联脚本</p><% } %>
+</div>
+
+<div class="section-tabs">
+  <h3>关联素材 (<%= materials.length %>)</h3>
+  <% if (materials.length > 0) { %>
+  <table class="data-table">
+    <thead><tr><th>名称</th><th>类型</th><th>大小</th><th>上传时间</th></tr></thead>
+    <tbody>
+      <% materials.forEach(function(m) { %>
+      <tr>
+        <td><%= m.name %></td>
+        <td><%= m.file_type %></td>
+        <td><%= (m.file_size / 1024).toFixed(1) %> KB</td>
+        <td><%= m.created_at %></td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } else { %><p class="empty-text">暂无关联素材</p><% } %>
+</div>
+
+<div class="section-tabs">
+  <h3>关联分镜 (<%= storyboards.length %>)</h3>
+  <% if (storyboards.length > 0) { %>
+  <table class="data-table">
+    <thead><tr><th>场景号</th><th>描述</th><th>镜头类型</th><th>时长</th></tr></thead>
+    <tbody>
+      <% storyboards.forEach(function(sb) { %>
+      <tr>
+        <td><%= sb.scene_number %></td>
+        <td><a href="/storyboards/<%= sb.id %>"><%= sb.description %></a></td>
+        <td><%= sb.shot_type %></td>
+        <td><%= sb.duration %></td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } else { %><p class="empty-text">暂无关联分镜</p><% } %>
+</div>
+
+<div class="section-tabs">
+  <h3>关联商单 (<%= orders.length %>)</h3>
+  <% if (orders.length > 0) { %>
+  <table class="data-table">
+    <thead><tr><th>客户</th><th>金额</th><th>状态</th><th>到期日</th></tr></thead>
+    <tbody>
+      <% orders.forEach(function(o) { %>
+      <tr>
+        <td><a href="/orders/<%= o.id %>"><%= o.client_name %></a></td>
+        <td>¥<%= o.amount.toLocaleString() %></td>
+        <td><span class="status-badge status-<%= o.status === '已结算' ? 'completed' : o.status === '已确认' ? 'ongoing' : 'pending' %>"><%= o.status %></span></td>
+        <td><%= o.due_date || '-' %></td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } else { %><p class="empty-text">暂无关联商单</p><% } %>
+</div>

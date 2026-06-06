@@ -1,0 +1,67 @@
+<div class="page-header">
+  <h2>新建分镜</h2>
+  <a href="/storyboards" class="btn btn-outline">返回列表</a>
+</div>
+
+<% if (error) { %>
+<div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<form action="/storyboards/create" method="POST" class="form-card">
+  <div class="form-group">
+    <label for="projectId">所属项目 <span class="required">*</span></label>
+    <select id="projectId" name="projectId" required>
+      <option value="">请选择项目</option>
+      <% projects.forEach(function(p) { %>
+      <option value="<%= p.id %>" <%= projectId === p.id ? 'selected' : '' %>><%= p.name %></option>
+      <% }); %>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="scriptId">关联脚本</label>
+    <select id="scriptId" name="scriptId">
+      <option value="">无关联脚本</option>
+      <% scripts.forEach(function(s) { %>
+      <option value="<%= s.id %>"><%= s.title %></option>
+      <% }); %>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="sceneNumber">场景号 <span class="required">*</span></label>
+    <input type="number" id="sceneNumber" name="sceneNumber" required min="1" placeholder="请输入场景号">
+  </div>
+  <div class="form-group">
+    <label for="description">场景描述</label>
+    <textarea id="description" name="description" rows="3" placeholder="请输入场景描述"></textarea>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="shotType">镜头类型</label>
+      <select id="shotType" name="shotType">
+        <option value="">请选择</option>
+        <option value="特写">特写</option>
+        <option value="近景">近景</option>
+        <option value="中景">中景</option>
+        <option value="全景">全景</option>
+        <option value="远景">远景</option>
+        <option value="跟拍">跟拍</option>
+        <option value="摇镜头">摇镜头</option>
+        <option value="俯拍">俯拍</option>
+        <option value="分屏">分屏</option>
+        <option value="录屏">录屏</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="duration">时长</label>
+      <input type="text" id="duration" name="duration" placeholder="如：5s、10s">
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="notes">备注</label>
+    <textarea id="notes" name="notes" rows="2" placeholder="请输入备注信息"></textarea>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">创建分镜</button>
+    <a href="/storyboards" class="btn btn-outline">取消</a>
+  </div>
+</form>

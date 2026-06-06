@@ -1,0 +1,54 @@
+<div class="page-header">
+  <h2>素材库</h2>
+  <a href="/materials/upload" class="btn btn-primary">上传素材</a>
+</div>
+
+<div class="filter-bar">
+  <form action="/materials" method="GET" class="filter-form">
+    <select name="projectId" onchange="this.form.submit()">
+      <option value="">全部项目</option>
+      <% projects.forEach(function(p) { %>
+      <option value="<%= p.id %>" <%= selectedProjectId === p.id ? 'selected' : '' %>><%= p.name %></option>
+      <% }); %>
+    </select>
+  </form>
+</div>
+
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>素材名称</th>
+        <th>所属项目</th>
+        <th>文件类型</th>
+        <th>文件大小</th>
+        <th>描述</th>
+        <th>上传时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% materials.forEach(function(m) { %>
+      <tr>
+        <td><%= m.name %></td>
+        <td>
+          <% const proj = projects.find(p => p.id === m.project_id); %>
+          <%= proj ? proj.name : '-' %>
+        </td>
+        <td><span class="file-type-badge"><%= m.file_type %></span></td>
+        <td><%= (m.file_size / 1024).toFixed(1) %> KB</td>
+        <td><%= m.description || '-' %></td>
+        <td><%= m.created_at %></td>
+        <td class="action-cell">
+          <form action="/materials/<%= m.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('确定删除该素材？')">
+            <button type="submit" class="btn btn-sm btn-danger">删除</button>
+          </form>
+        </td>
+      </tr>
+      <% }); %>
+      <% if (materials.length === 0) { %>
+      <tr><td colspan="7" class="empty-cell">暂无素材</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

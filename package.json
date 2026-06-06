@@ -1,0 +1,30 @@
+{
+  "name": "creator-workbench",
+  "version": "1.0.0",
+  "description": "图文/短视频创作者协作工作台",
+  "main": "src/server.ts",
+  "scripts": {
+    "start": "npx ts-node src/server.ts",
+    "seed": "npx ts-node src/seed.ts",
+    "build": "npx tsc"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "better-sqlite3": "^9.4.3",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/express": "^4.17.21",
+    "@types/express-session": "^1.17.10",
+    "@types/multer": "^1.4.11",
+    "@types/node": "^20.11.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

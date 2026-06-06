@@ -1,0 +1,59 @@
+<div class="page-header">
+  <h2>商单管理</h2>
+  <a href="/orders/create" class="btn btn-primary">新建商单</a>
+</div>
+
+<div class="filter-bar">
+  <form action="/orders" method="GET" class="filter-form">
+    <select name="projectId" onchange="this.form.submit()">
+      <option value="">全部项目</option>
+      <% projects.forEach(function(p) { %>
+      <option value="<%= p.id %>" <%= selectedProjectId === p.id ? 'selected' : '' %>><%= p.name %></option>
+      <% }); %>
+    </select>
+  </form>
+</div>
+
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>客户名称</th>
+        <th>所属项目</th>
+        <th>金额</th>
+        <th>状态</th>
+        <th>到期日</th>
+        <th>创建时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% orders.forEach(function(order) { %>
+      <tr>
+        <td><a href="/orders/<%= order.id %>"><%= order.client_name %></a></td>
+        <td>
+          <% const proj = projects.find(p => p.id === order.project_id); %>
+          <%= proj ? proj.name : '-' %>
+        </td>
+        <td>¥<%= order.amount.toLocaleString() %></td>
+        <td>
+          <span class="status-badge status-<%= order.status === '已结算' ? 'completed' : order.status === '已确认' ? 'ongoing' : 'pending' %>">
+            <%= order.status %>
+          </span>
+        </td>
+        <td><%= order.due_date || '-' %></td>
+        <td><%= order.created_at %></td>
+        <td class="action-cell">
+          <a href="/orders/<%= order.id %>" class="btn btn-sm btn-outline">查看</a>
+          <form action="/orders/<%= order.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('确定删除该商单？')">
+            <button type="submit" class="btn btn-sm btn-danger">删除</button>
+          </form>
+        </td>
+      </tr>
+      <% }); %>
+      <% if (orders.length === 0) { %>
+      <tr><td colspan="7" class="empty-cell">暂无商单</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,44 @@
+<div class="page-header">
+  <h2>项目管理</h2>
+  <a href="/projects/create" class="btn btn-primary">新建项目</a>
+</div>
+
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>项目名称</th>
+        <th>状态</th>
+        <th>开始日期</th>
+        <th>结束日期</th>
+        <th>创建时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% projects.forEach(function(project) { %>
+      <tr>
+        <td><a href="/projects/<%= project.id %>"><%= project.name %></a></td>
+        <td>
+          <span class="status-badge status-<%= project.status === '进行中' ? 'ongoing' : project.status === '已完成' ? 'completed' : 'archived' %>">
+            <%= project.status %>
+          </span>
+        </td>
+        <td><%= project.start_date || '-' %></td>
+        <td><%= project.end_date || '-' %></td>
+        <td><%= project.created_at %></td>
+        <td class="action-cell">
+          <a href="/projects/<%= project.id %>" class="btn btn-sm btn-outline">查看</a>
+          <a href="/projects/<%= project.id %>/edit" class="btn btn-sm btn-outline">编辑</a>
+          <form action="/projects/<%= project.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('确定删除该项目？')">
+            <button type="submit" class="btn btn-sm btn-danger">删除</button>
+          </form>
+        </td>
+      </tr>
+      <% }); %>
+      <% if (projects.length === 0) { %>
+      <tr><td colspan="6" class="empty-cell">暂无项目</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

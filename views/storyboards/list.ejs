@@ -1,0 +1,55 @@
+<div class="page-header">
+  <h2>分镜管理</h2>
+  <a href="/storyboards/create" class="btn btn-primary">新建分镜</a>
+</div>
+
+<div class="filter-bar">
+  <form action="/storyboards" method="GET" class="filter-form">
+    <select name="projectId" onchange="this.form.submit()">
+      <option value="">全部项目</option>
+      <% projects.forEach(function(p) { %>
+      <option value="<%= p.id %>" <%= selectedProjectId === p.id ? 'selected' : '' %>><%= p.name %></option>
+      <% }); %>
+    </select>
+  </form>
+</div>
+
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>场景号</th>
+        <th>描述</th>
+        <th>所属项目</th>
+        <th>镜头类型</th>
+        <th>时长</th>
+        <th>备注</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% storyboards.forEach(function(sb) { %>
+      <tr>
+        <td><%= sb.scene_number %></td>
+        <td><a href="/storyboards/<%= sb.id %>"><%= sb.description %></a></td>
+        <td>
+          <% const proj = projects.find(p => p.id === sb.project_id); %>
+          <%= proj ? proj.name : '-' %>
+        </td>
+        <td><%= sb.shot_type || '-' %></td>
+        <td><%= sb.duration || '-' %></td>
+        <td><%= sb.notes || '-' %></td>
+        <td class="action-cell">
+          <a href="/storyboards/<%= sb.id %>" class="btn btn-sm btn-outline">查看</a>
+          <form action="/storyboards/<%= sb.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('确定删除该分镜？')">
+            <button type="submit" class="btn btn-sm btn-danger">删除</button>
+          </form>
+        </td>
+      </tr>
+      <% }); %>
+      <% if (storyboards.length === 0) { %>
+      <tr><td colspan="7" class="empty-cell">暂无分镜</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
